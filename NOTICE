@@ -1,0 +1,36 @@
+Erdős Problem #542 (LCM-Free Sets and Reciprocal Sums): Sharp Chen Threshold (n > 11),
+Small-Minimum & Small-n Only-Two Classification, and Explicit Modular-Weight Bounds (< 1.0065)
+Copyright 2026 Nicolas Fernando Martini
+
+This repository is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Third-party notice:
+
+The definitions and upstream theorem statements. `Erdos542/Defs.lean` defines
+`Erdos542Proof.IsLcmFree` and `Erdos542Proof.uncovered` as word-for-word copies of
+`def IsLcmFree (n : ℕ) (A : Finset ℕ) : Prop := ...` and
+`def uncovered (n : ℕ) (A : Finset ℕ) : Finset ℕ := ...`
+in `google-deepmind/formal-conjectures`, `FormalConjectures/ErdosProblems/542.lean`, pinned at
+commit `2b2948b71928c7ed08fd6f32622d83f8379fc77b` (last modifying commit
+`d9f6ffa8dd7fc2b8b597dd1f7a824d27b12b88af`):
+  https://github.com/google-deepmind/formal-conjectures/blob/2b2948b71928c7ed08fd6f32622d83f8379fc77b/FormalConjectures/ErdosProblems/542.lean
+  Original file SHA-256: 91a7566c2f25d64a87fd7b277f421f5775d1f63c3ab80fab7cb2cea8dbebf4f4 (6,214 bytes)
+  Copyright 2026 The Formal Conjectures Authors.
+  Licensed under the Apache License, Version 2.0 (https://www.apache.org/licenses/LICENSE-2.0).
+
+A verbatim copy of that file is stored as `upstream/FormalConjectures-ErdosProblems-542.lean.txt`;
+it is not imported and not compiled. `Erdos542/Upstream.lean` repeats the two definitions word
+for word (their text is compared with the vendored copy by `scripts/check_statements.py`) and
+proves by `rfl` that `Erdos542Proof.IsLcmFree` and `Erdos542Proof.uncovered` are those
+definitions. `Challenge.lean` and `Solution.lean` restate the upstream theorem signatures
+`erdos_542.variants.chen` and `erdos_542.variants.sharp` over `IsLcmFree`. The repository imports
+Mathlib only and does not depend on the `formal-conjectures` package. The open conjectures
+`erdos_542.variants.one_add_little_o` and `erdos_542.variants.only_two` (for all `n`) are not
+proved here.
+
+Problem attribution: the upstream file cites P. Erdős [Er73, Er80, Er98], A. Schinzel and
+G. Szekeres (1959) [ScSz59], and Yong-Gao Chen (1996) [Ch96], and lists erdosproblems.com/542
+as its reference page.
+
+The Lean 4 proofs, the exact-arithmetic verifier (`tools/verify_542.py`), and the documentation
+in this repository were authored for this repository; see the AI involvement section of README.md.

@@ -1,0 +1,24 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Erdos542Proof.only_two_of_min_le_four",
+    "Erdos542Proof.only_two_of_le_200",
+    "Erdos542Proof.classification_ge_chen",
+    "Erdos542Proof.chen_for_all_gt_eleven",
+    "Erdos542Proof.erdos_542.variants.chen",
+    "Erdos542Proof.erdos_542.variants.sharp",
+    "Erdos542Proof.frontier_lt_10079",
+    "Erdos542Proof.frontier_lt_10070",
+    "Erdos542Proof.frontier_lt_10065",
+    "Erdos542Proof.isLcmFree_eleven",
+    "Erdos542Proof.sum_eleven_eq_rat",
+    "Erdos542Proof.not_isLcmFree_six_two_three_five",
+    "Erdos542Proof.isLcmFree_nineteen_min_five"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

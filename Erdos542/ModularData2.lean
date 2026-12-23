@@ -1,0 +1,217 @@
+module
+
+public import Erdos542.ModularCore
+
+@[expose] public section
+
+namespace Erdos542Proof.Mod120
+
+lemma sweep1_c101 : runSweepBoth 6465 64 (100578033802) (100578072639) = some (100574039583, 100574078808) := by decide
+lemma sweep1_c102 : runSweepBoth 6529 64 (100574039583) (100574078808) = some (100586756863, 100586796479) := by decide
+lemma sweep1_c103 : runSweepBoth 6593 64 (100586756863) (100586796479) = some (100599932924, 100599972929) := by decide
+lemma sweep1_c104 : runSweepBoth 6657 64 (100599932924) (100599972929) = some (100580414707, 100580455098) := by decide
+lemma sweep1_c105 : runSweepBoth 6721 64 (100580414707) (100580455098) = some (100590991011, 100591031791) := by decide
+lemma sweep1_c106 : runSweepBoth 6785 64 (100590991011) (100591031791) = some (100587676250, 100587717425) := by decide
+lemma sweep1_c107 : runSweepBoth 6849 64 (100587676250) (100587717425) = some (100576726412, 100576767977) := by decide
+lemma sweep1_c108 : runSweepBoth 6913 64 (100576726412) (100576767977) = some (100597357378, 100597399334) := by decide
+lemma sweep1_c109 : runSweepBoth 6977 64 (100597357378) (100597399334) = some (100611772398, 100611814744) := by decide
+lemma sweep1_c110 : runSweepBoth 7041 64 (100611772398) (100611814744) = some (100578921641, 100578964378) := by decide
+lemma sweep1_c111 : runSweepBoth 7105 64 (100578921641) (100578964378) = some (100565584447, 100565627567) := by decide
+lemma sweep1_c112 : runSweepBoth 7169 64 (100565584447) (100565627567) = some (100610934193, 100610977708) := by decide
+lemma sweep1_c113 : runSweepBoth 7233 64 (100610934193) (100610977708) = some (100558841828, 100558885731) := by decide
+lemma sweep1_c114 : runSweepBoth 7297 64 (100558841828) (100558885731) = some (100584930192, 100584974487) := by decide
+lemma sweep1_c115 : runSweepBoth 7361 64 (100584930192) (100584974487) = some (100611002341, 100611047028) := by decide
+lemma sweep1_c116 : runSweepBoth 7425 64 (100611002341) (100611047028) = some (100558359661, 100558404738) := by decide
+lemma sweep1_c117 : runSweepBoth 7489 64 (100558359661) (100558404738) = some (100594980742, 100595026206) := by decide
+lemma sweep1_c118 : runSweepBoth 7553 64 (100594980742) (100595026206) = some (100600159648, 100600205505) := by decide
+lemma sweep1_c119 : runSweepBoth 7617 64 (100600159648) (100600205505) = some (100593506387, 100593552631) := by decide
+lemma sweep1_c120 : runSweepBoth 7681 64 (100593506387) (100593552631) = some (100560563451, 100560610085) := by decide
+lemma sweep1_c121 : runSweepBoth 7745 64 (100560563451) (100560610085) = some (100617301396, 100617348419) := by decide
+lemma sweep1_c122 : runSweepBoth 7809 64 (100617301396) (100617348419) = some (100607735705, 100607783114) := by decide
+lemma sweep1_c123 : runSweepBoth 7873 64 (100607735705) (100607783114) = some (100544470207, 100544518010) := by decide
+lemma sweep1_c124 : runSweepBoth 7937 64 (100544470207) (100544518010) = some (100615614462, 100615662649) := by decide
+lemma sweep1_c125 : runSweepBoth 8001 64 (100615614462) (100615662649) = some (100602970190, 100603018767) := by decide
+lemma sweep1_c126 : runSweepBoth 8065 64 (100602970190) (100603018767) = some (100551683855, 100551732821) := by decide
+lemma sweep1_c127 : runSweepBoth 8129 64 (100551683855) (100551732821) = some (100633687316, 100633736674) := by decide
+lemma sweep1_c128 : runSweepBoth 8193 64 (100633687316) (100633736674) = some (100580346155, 100580395900) := by decide
+lemma sweep1_c129 : runSweepBoth 8257 64 (100580346155) (100580395900) = some (100562934706, 100562984844) := by decide
+lemma sweep1_c130 : runSweepBoth 8321 64 (100562934706) (100562984844) = some (100608707614, 100608758141) := by decide
+lemma sweep1_c131 : runSweepBoth 8385 64 (100608707614) (100608758141) = some (100579420568, 100579471482) := by decide
+lemma sweep1_c132 : runSweepBoth 8449 64 (100579420568) (100579471482) = some (100585298180, 100585349487) := by decide
+lemma sweep1_c133 : runSweepBoth 8513 64 (100585298180) (100585349487) = some (100588270588, 100588322290) := by decide
+lemma sweep1_c134 : runSweepBoth 8577 64 (100588270588) (100588322290) = some (100592718130, 100592770216) := by decide
+lemma sweep1_c135 : runSweepBoth 8641 64 (100592718130) (100592770216) = some (100570539521, 100570591995) := by decide
+lemma sweep1_c136 : runSweepBoth 8705 64 (100570539521) (100570591995) = some (100595042942, 100595095810) := by decide
+lemma sweep1_c137 : runSweepBoth 8769 64 (100595042942) (100595095810) = some (100588487839, 100588541096) := by decide
+lemma sweep1_c138 : runSweepBoth 8833 64 (100588487839) (100588541096) = some (100593903599, 100593957245) := by decide
+lemma sweep1_c139 : runSweepBoth 8897 64 (100593903599) (100593957245) = some (100602475078, 100602529120) := by decide
+lemma sweep1_c140 : runSweepBoth 8961 64 (100602475078) (100602529120) = some (100599005494, 100599059923) := by decide
+lemma sweep1_c141 : runSweepBoth 9025 64 (100599005494) (100599059923) = some (100580736178, 100580790998) := by decide
+lemma sweep1_c142 : runSweepBoth 9089 64 (100580736178) (100580790998) = some (100593013906, 100593069117) := by decide
+lemma sweep1_c143 : runSweepBoth 9153 64 (100593013906) (100593069117) = some (100573824286, 100573879886) := by decide
+lemma sweep1_c144 : runSweepBoth 9217 64 (100573824286) (100573879886) = some (100577011309, 100577067297) := by decide
+lemma sweep1_c145 : runSweepBoth 9281 64 (100577011309) (100577067297) = some (100618876487, 100618932867) := by decide
+lemma sweep1_c146 : runSweepBoth 9345 64 (100618876487) (100618932867) = some (100540806715, 100540863485) := by decide
+lemma sweep1_c147 : runSweepBoth 9409 64 (100540806715) (100540863485) = some (100591321611, 100591378767) := by decide
+lemma sweep1_c148 : runSweepBoth 9473 64 (100591321611) (100591378767) = some (100610997008, 100611054556) := by decide
+lemma sweep1_c149 : runSweepBoth 9537 64 (100610997008) (100611054556) = some (100570291008, 100570348945) := by decide
+lemma sweep1_c150 : runSweepBoth 9601 64 (100570291008) (100570348945) = some (100587392599, 100587450926) := by decide
+lemma sweep1_c151 : runSweepBoth 9665 64 (100587392599) (100587450926) = some (100600815017, 100600873738) := by decide
+lemma sweep1_c152 : runSweepBoth 9729 64 (100600815017) (100600873738) = some (100588894349, 100588953462) := by decide
+lemma sweep1_c153 : runSweepBoth 9793 64 (100588894349) (100588953462) = some (100579600938, 100579660440) := by decide
+lemma sweep1_c154 : runSweepBoth 9857 64 (100579600938) (100579660440) = some (100621753359, 100621813254) := by decide
+lemma sweep1_c155 : runSweepBoth 9921 64 (100621753359) (100621813254) = some (100593737679, 100593797961) := by decide
+lemma sweep1_c156 : runSweepBoth 9985 64 (100593737679) (100593797961) = some (100575514193, 100575574859) := by decide
+lemma sweep1_c157 : runSweepBoth 10049 64 (100575514193) (100575574859) = some (100598657231, 100598718291) := by decide
+lemma sweep1_c158 : runSweepBoth 10113 64 (100598657231) (100598718291) = some (100581963777, 100582025224) := by decide
+lemma sweep1_c159 : runSweepBoth 10177 64 (100581963777) (100582025224) = some (100561201638, 100561263473) := by decide
+lemma sweep1_c160 : runSweepBoth 10241 64 (100561201638) (100561263473) = some (100606663368, 100606725598) := by decide
+lemma sweep1_c161 : runSweepBoth 10305 64 (100606663368) (100606725598) = some (100595049356, 100595111971) := by decide
+lemma sweep1_c162 : runSweepBoth 10369 64 (100595049356) (100595111971) = some (100566917099, 100566980110) := by decide
+lemma sweep1_c163 : runSweepBoth 10433 64 (100566917099) (100566980110) = some (100594242964, 100594306369) := by decide
+lemma sweep1_c164 : runSweepBoth 10497 64 (100594242964) (100594306369) = some (100606870625, 100606934415) := by decide
+lemma sweep1_c165 : runSweepBoth 10561 64 (100606870625) (100606934415) = some (100559060135, 100559124315) := by decide
+lemma sweep1_c166 : runSweepBoth 10625 64 (100559060135) (100559124315) = some (100592777199, 100592841767) := by decide
+lemma sweep1_c167 : runSweepBoth 10689 64 (100592777199) (100592841767) = some (100621907564, 100621972521) := by decide
+lemma sweep1_c168 : runSweepBoth 10753 64 (100621907564) (100621972521) = some (100559835871, 100559901218) := by decide
+lemma sweep1_c169 : runSweepBoth 10817 64 (100559835871) (100559901218) = some (100603790117, 100603855859) := by decide
+lemma sweep1_c170 : runSweepBoth 10881 64 (100603790117) (100603855859) = some (100585326620, 100585392748) := by decide
+lemma sweep1_c171 : runSweepBoth 10945 64 (100585326620) (100585392748) = some (100584558024, 100584624540) := by decide
+lemma sweep1_c172 : runSweepBoth 11009 64 (100584558024) (100584624540) = some (100594922978, 100594989885) := by decide
+lemma sweep1_c173 : runSweepBoth 11073 64 (100594922978) (100594989885) = some (100583617718, 100583685014) := by decide
+lemma sweep1_c174 : runSweepBoth 11137 64 (100583617718) (100583685014) = some (100584249005, 100584316692) := by decide
+lemma sweep1_c175 : runSweepBoth 11201 64 (100584249005) (100584316692) = some (100589007843, 100589075923) := by decide
+lemma sweep1_c176 : runSweepBoth 11265 64 (100589007843) (100589075923) = some (100574249695, 100574318165) := by decide
+lemma sweep1_c177 : runSweepBoth 11329 64 (100574249695) (100574318165) = some (100593878060, 100593946922) := by decide
+lemma sweep1_c178 : runSweepBoth 11393 64 (100593878060) (100593946922) = some (100594089695, 100594158950) := by decide
+lemma sweep1_c179 : runSweepBoth 11457 64 (100594089695) (100594158950) = some (100574982522, 100575052164) := by decide
+lemma sweep1_c180 : runSweepBoth 11521 64 (100574982522) (100575052164) = some (100605681419, 100605751448) := by decide
+lemma sweep1_c181 : runSweepBoth 11585 64 (100605681419) (100605751448) = some (100586881501, 100586951926) := by decide
+lemma sweep1_c182 : runSweepBoth 11649 64 (100586881501) (100586951926) = some (100587136197, 100587207008) := by decide
+lemma sweep1_c183 : runSweepBoth 11713 64 (100587136197) (100587207008) = some (100578297027, 100578368232) := by decide
+lemma sweep1_c184 : runSweepBoth 11777 64 (100578297027) (100578368232) = some (100610414745, 100610486342) := by decide
+lemma sweep1_c185 : runSweepBoth 11841 64 (100610414745) (100610486342) = some (100590998270, 100591070255) := by decide
+lemma sweep1_c186 : runSweepBoth 11905 64 (100590998270) (100591070255) = some (100561672138, 100561744513) := by decide
+lemma sweep1_c187 : runSweepBoth 11969 64 (100561672138) (100561744513) = some (100618616336, 100618689102) := by decide
+lemma sweep1_c188 : runSweepBoth 12033 64 (100618616336) (100618689102) = some (100566943100, 100567016257) := by decide
+lemma sweep1_c189 : runSweepBoth 12097 64 (100566943100) (100567016257) = some (100577956343, 100578029887) := by decide
+lemma sweep1_c190 : runSweepBoth 12161 64 (100577956343) (100578029887) = some (100615419600, 100615493535) := by decide
+lemma sweep1_c191 : runSweepBoth 12225 64 (100615419600) (100615493535) = some (100577314716, 100577389043) := by decide
+lemma sweep1_c192 : runSweepBoth 12289 64 (100577314716) (100577389043) = some (100571351102, 100571425820) := by decide
+lemma sweep1_c193 : runSweepBoth 12353 64 (100571351102) (100571425820) = some (100600171916, 100600247025) := by decide
+lemma sweep1_c194 : runSweepBoth 12417 64 (100600171916) (100600247025) = some (100597539844, 100597615338) := by decide
+lemma sweep1_c195 : runSweepBoth 12481 64 (100597539844) (100597615338) = some (100577375094, 100577450977) := by decide
+lemma sweep1_c196 : runSweepBoth 12545 64 (100577375094) (100577450977) = some (100585657947, 100585734221) := by decide
+lemma sweep1_c197 : runSweepBoth 12609 64 (100585657947) (100585734221) = some (100606838341, 100606915003) := by decide
+lemma sweep1_c198 : runSweepBoth 12673 64 (100606838341) (100606915003) = some (100574184341, 100574261397) := by decide
+lemma sweep1_c199 : runSweepBoth 12737 64 (100574184341) (100574261397) = some (100597007164, 100597084609) := by decide
+lemma sweep1_c200 : runSweepBoth 12801 64 (100597007164) (100597084609) = some (100602292175, 100602370011) := by decide
+lemma sweep1_c201 : runSweepBoth 12865 32 (100602292175) (100602370011) = some (100599534316, 100599612344) := by decide
+
+theorem sweep1_part2_ok : runSweepBoth 6465 6432 (100578033802) (100578072639) = some (100599534316, 100599612344) := by
+  have h := sweep1_c101
+  have h := runSweepBoth_add 6465 64 64 _ _ _ _ _ _ h sweep1_c102
+  have h := runSweepBoth_add 6465 128 64 _ _ _ _ _ _ h sweep1_c103
+  have h := runSweepBoth_add 6465 192 64 _ _ _ _ _ _ h sweep1_c104
+  have h := runSweepBoth_add 6465 256 64 _ _ _ _ _ _ h sweep1_c105
+  have h := runSweepBoth_add 6465 320 64 _ _ _ _ _ _ h sweep1_c106
+  have h := runSweepBoth_add 6465 384 64 _ _ _ _ _ _ h sweep1_c107
+  have h := runSweepBoth_add 6465 448 64 _ _ _ _ _ _ h sweep1_c108
+  have h := runSweepBoth_add 6465 512 64 _ _ _ _ _ _ h sweep1_c109
+  have h := runSweepBoth_add 6465 576 64 _ _ _ _ _ _ h sweep1_c110
+  have h := runSweepBoth_add 6465 640 64 _ _ _ _ _ _ h sweep1_c111
+  have h := runSweepBoth_add 6465 704 64 _ _ _ _ _ _ h sweep1_c112
+  have h := runSweepBoth_add 6465 768 64 _ _ _ _ _ _ h sweep1_c113
+  have h := runSweepBoth_add 6465 832 64 _ _ _ _ _ _ h sweep1_c114
+  have h := runSweepBoth_add 6465 896 64 _ _ _ _ _ _ h sweep1_c115
+  have h := runSweepBoth_add 6465 960 64 _ _ _ _ _ _ h sweep1_c116
+  have h := runSweepBoth_add 6465 1024 64 _ _ _ _ _ _ h sweep1_c117
+  have h := runSweepBoth_add 6465 1088 64 _ _ _ _ _ _ h sweep1_c118
+  have h := runSweepBoth_add 6465 1152 64 _ _ _ _ _ _ h sweep1_c119
+  have h := runSweepBoth_add 6465 1216 64 _ _ _ _ _ _ h sweep1_c120
+  have h := runSweepBoth_add 6465 1280 64 _ _ _ _ _ _ h sweep1_c121
+  have h := runSweepBoth_add 6465 1344 64 _ _ _ _ _ _ h sweep1_c122
+  have h := runSweepBoth_add 6465 1408 64 _ _ _ _ _ _ h sweep1_c123
+  have h := runSweepBoth_add 6465 1472 64 _ _ _ _ _ _ h sweep1_c124
+  have h := runSweepBoth_add 6465 1536 64 _ _ _ _ _ _ h sweep1_c125
+  have h := runSweepBoth_add 6465 1600 64 _ _ _ _ _ _ h sweep1_c126
+  have h := runSweepBoth_add 6465 1664 64 _ _ _ _ _ _ h sweep1_c127
+  have h := runSweepBoth_add 6465 1728 64 _ _ _ _ _ _ h sweep1_c128
+  have h := runSweepBoth_add 6465 1792 64 _ _ _ _ _ _ h sweep1_c129
+  have h := runSweepBoth_add 6465 1856 64 _ _ _ _ _ _ h sweep1_c130
+  have h := runSweepBoth_add 6465 1920 64 _ _ _ _ _ _ h sweep1_c131
+  have h := runSweepBoth_add 6465 1984 64 _ _ _ _ _ _ h sweep1_c132
+  have h := runSweepBoth_add 6465 2048 64 _ _ _ _ _ _ h sweep1_c133
+  have h := runSweepBoth_add 6465 2112 64 _ _ _ _ _ _ h sweep1_c134
+  have h := runSweepBoth_add 6465 2176 64 _ _ _ _ _ _ h sweep1_c135
+  have h := runSweepBoth_add 6465 2240 64 _ _ _ _ _ _ h sweep1_c136
+  have h := runSweepBoth_add 6465 2304 64 _ _ _ _ _ _ h sweep1_c137
+  have h := runSweepBoth_add 6465 2368 64 _ _ _ _ _ _ h sweep1_c138
+  have h := runSweepBoth_add 6465 2432 64 _ _ _ _ _ _ h sweep1_c139
+  have h := runSweepBoth_add 6465 2496 64 _ _ _ _ _ _ h sweep1_c140
+  have h := runSweepBoth_add 6465 2560 64 _ _ _ _ _ _ h sweep1_c141
+  have h := runSweepBoth_add 6465 2624 64 _ _ _ _ _ _ h sweep1_c142
+  have h := runSweepBoth_add 6465 2688 64 _ _ _ _ _ _ h sweep1_c143
+  have h := runSweepBoth_add 6465 2752 64 _ _ _ _ _ _ h sweep1_c144
+  have h := runSweepBoth_add 6465 2816 64 _ _ _ _ _ _ h sweep1_c145
+  have h := runSweepBoth_add 6465 2880 64 _ _ _ _ _ _ h sweep1_c146
+  have h := runSweepBoth_add 6465 2944 64 _ _ _ _ _ _ h sweep1_c147
+  have h := runSweepBoth_add 6465 3008 64 _ _ _ _ _ _ h sweep1_c148
+  have h := runSweepBoth_add 6465 3072 64 _ _ _ _ _ _ h sweep1_c149
+  have h := runSweepBoth_add 6465 3136 64 _ _ _ _ _ _ h sweep1_c150
+  have h := runSweepBoth_add 6465 3200 64 _ _ _ _ _ _ h sweep1_c151
+  have h := runSweepBoth_add 6465 3264 64 _ _ _ _ _ _ h sweep1_c152
+  have h := runSweepBoth_add 6465 3328 64 _ _ _ _ _ _ h sweep1_c153
+  have h := runSweepBoth_add 6465 3392 64 _ _ _ _ _ _ h sweep1_c154
+  have h := runSweepBoth_add 6465 3456 64 _ _ _ _ _ _ h sweep1_c155
+  have h := runSweepBoth_add 6465 3520 64 _ _ _ _ _ _ h sweep1_c156
+  have h := runSweepBoth_add 6465 3584 64 _ _ _ _ _ _ h sweep1_c157
+  have h := runSweepBoth_add 6465 3648 64 _ _ _ _ _ _ h sweep1_c158
+  have h := runSweepBoth_add 6465 3712 64 _ _ _ _ _ _ h sweep1_c159
+  have h := runSweepBoth_add 6465 3776 64 _ _ _ _ _ _ h sweep1_c160
+  have h := runSweepBoth_add 6465 3840 64 _ _ _ _ _ _ h sweep1_c161
+  have h := runSweepBoth_add 6465 3904 64 _ _ _ _ _ _ h sweep1_c162
+  have h := runSweepBoth_add 6465 3968 64 _ _ _ _ _ _ h sweep1_c163
+  have h := runSweepBoth_add 6465 4032 64 _ _ _ _ _ _ h sweep1_c164
+  have h := runSweepBoth_add 6465 4096 64 _ _ _ _ _ _ h sweep1_c165
+  have h := runSweepBoth_add 6465 4160 64 _ _ _ _ _ _ h sweep1_c166
+  have h := runSweepBoth_add 6465 4224 64 _ _ _ _ _ _ h sweep1_c167
+  have h := runSweepBoth_add 6465 4288 64 _ _ _ _ _ _ h sweep1_c168
+  have h := runSweepBoth_add 6465 4352 64 _ _ _ _ _ _ h sweep1_c169
+  have h := runSweepBoth_add 6465 4416 64 _ _ _ _ _ _ h sweep1_c170
+  have h := runSweepBoth_add 6465 4480 64 _ _ _ _ _ _ h sweep1_c171
+  have h := runSweepBoth_add 6465 4544 64 _ _ _ _ _ _ h sweep1_c172
+  have h := runSweepBoth_add 6465 4608 64 _ _ _ _ _ _ h sweep1_c173
+  have h := runSweepBoth_add 6465 4672 64 _ _ _ _ _ _ h sweep1_c174
+  have h := runSweepBoth_add 6465 4736 64 _ _ _ _ _ _ h sweep1_c175
+  have h := runSweepBoth_add 6465 4800 64 _ _ _ _ _ _ h sweep1_c176
+  have h := runSweepBoth_add 6465 4864 64 _ _ _ _ _ _ h sweep1_c177
+  have h := runSweepBoth_add 6465 4928 64 _ _ _ _ _ _ h sweep1_c178
+  have h := runSweepBoth_add 6465 4992 64 _ _ _ _ _ _ h sweep1_c179
+  have h := runSweepBoth_add 6465 5056 64 _ _ _ _ _ _ h sweep1_c180
+  have h := runSweepBoth_add 6465 5120 64 _ _ _ _ _ _ h sweep1_c181
+  have h := runSweepBoth_add 6465 5184 64 _ _ _ _ _ _ h sweep1_c182
+  have h := runSweepBoth_add 6465 5248 64 _ _ _ _ _ _ h sweep1_c183
+  have h := runSweepBoth_add 6465 5312 64 _ _ _ _ _ _ h sweep1_c184
+  have h := runSweepBoth_add 6465 5376 64 _ _ _ _ _ _ h sweep1_c185
+  have h := runSweepBoth_add 6465 5440 64 _ _ _ _ _ _ h sweep1_c186
+  have h := runSweepBoth_add 6465 5504 64 _ _ _ _ _ _ h sweep1_c187
+  have h := runSweepBoth_add 6465 5568 64 _ _ _ _ _ _ h sweep1_c188
+  have h := runSweepBoth_add 6465 5632 64 _ _ _ _ _ _ h sweep1_c189
+  have h := runSweepBoth_add 6465 5696 64 _ _ _ _ _ _ h sweep1_c190
+  have h := runSweepBoth_add 6465 5760 64 _ _ _ _ _ _ h sweep1_c191
+  have h := runSweepBoth_add 6465 5824 64 _ _ _ _ _ _ h sweep1_c192
+  have h := runSweepBoth_add 6465 5888 64 _ _ _ _ _ _ h sweep1_c193
+  have h := runSweepBoth_add 6465 5952 64 _ _ _ _ _ _ h sweep1_c194
+  have h := runSweepBoth_add 6465 6016 64 _ _ _ _ _ _ h sweep1_c195
+  have h := runSweepBoth_add 6465 6080 64 _ _ _ _ _ _ h sweep1_c196
+  have h := runSweepBoth_add 6465 6144 64 _ _ _ _ _ _ h sweep1_c197
+  have h := runSweepBoth_add 6465 6208 64 _ _ _ _ _ _ h sweep1_c198
+  have h := runSweepBoth_add 6465 6272 64 _ _ _ _ _ _ h sweep1_c199
+  have h := runSweepBoth_add 6465 6336 64 _ _ _ _ _ _ h sweep1_c200
+  have h := runSweepBoth_add 6465 6400 32 _ _ _ _ _ _ h sweep1_c201
+  exact h
+
+end Erdos542Proof.Mod120
+
+end
