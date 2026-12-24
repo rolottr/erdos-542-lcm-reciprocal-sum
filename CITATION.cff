@@ -1,9 +1,9 @@
 cff-version: 1.2.0
 message: "If you use this work, please cite it as below."
-title: "Erdős Problem #542 (LCM-Free Sets and Reciprocal Sums): Sharp n > 11 Chen Threshold, Partial Only-Two Classification, and Explicit Pure-Kernel Bounds Below 1.0065 — Lean 4 Proofs"
+title: "Erdős Problem #542 (LCM-Free Sets and Reciprocal Sums): Sharp n > 11 Chen Threshold, Partial Only-Two Classification (min A <= 6, n <= 200), and Explicit Pure-Kernel Bounds Below 1.0065 — Lean 4 Proofs"
 type: software
-version: "0.1.0"
-date-released: "2026-12-23"
+version: "0.2.0"
+date-released: "2026-12-24"
 license: "Apache-2.0"
 repository-code: "https://github.com/rolottr/erdos-542-lcm-reciprocal-sum"
 authors:
@@ -20,8 +20,10 @@ abstract: >-
   (chen_for_all_gt_eleven) together with unconditional global classification of all LCM-free sets
   achieving reciprocal sum >= 1/3 + 1/4 + 1/5 + 1/7 + 1/11 = 4699/4620 (classification_ge_chen)
   and upstream sharpness at {2, 3, 5} (erdos_542.variants.sharp); (2) partial unconditional
-  classification toward erdos_542.variants.only_two for all n when min A <= 4
-  (only_two_of_min_le_four) and for all n <= 200 (only_two_of_le_200, via 197 exact integer
+  classification toward erdos_542.variants.only_two for all n when min A <= 6
+  (only_two_of_min_le_six, via window packing weights; it subsumes only_two_of_min_le_four for
+  min A <= 4), the uniform bound sum 1/a < 1 for n >= 1001 when A contains an element 2 <= q <= 6
+  (sum_lt_one_of_mem_le_six), and for all n <= 200 (only_two_of_le_200, via 197 exact integer
   packing duals); (3) explicit pure-kernel upper bounds < 1.0079 (n >= 37,650), < 1.007
   (n >= 68,800), and < 1.0065 (n >= 127,400) via a modulus-120, 11-bucket harmonic modular
   weight-packing dual with exact 420-slot integer sweep-line verification and rational-log tail

@@ -32,5 +32,6 @@ Problem attribution: the upstream file cites P. Erdős [Er73, Er80, Er98], A. Sc
 G. Szekeres (1959) [ScSz59], and Yong-Gao Chen (1996) [Ch96], and lists erdosproblems.com/542
 as its reference page.
 
-The Lean 4 proofs, the exact-arithmetic verifier (`tools/verify_542.py`), and the documentation
-in this repository were authored for this repository; see the AI involvement section of README.md.
+The Lean 4 proofs, the exact-arithmetic verifiers (`tools/verify_542.py`,
+`tools/verify_window_packing.py`), and the documentation in this repository were authored for this
+repository; see the AI involvement section of README.md.

@@ -15,11 +15,13 @@ the solved threshold statement `erdos_542.variants.chen` (`n > 172,509`), the sh
 `∑ a ∈ A, 1/a > 1`) are stated over `Erdos542.IsLcmFree`.
 **The full conjecture `erdos_542.variants.only_two` (for all `n`) remains open and is not claimed here.**
 
-This file states thirteen theorems proved in `Solution.lean`, each left as a `sorry` hole here.
+This file states fifteen theorems proved in `Solution.lean`, each left as a `sorry` hole here.
 The single definition `IsLcmFree` is copied word for word from `Erdos542/Defs.lean` (and matches
 upstream `Erdos542.IsLcmFree` word for word), so this file imports `Mathlib` only:
 
-* Unconditional small-minimum classification (`only_two_of_min_le_four`) for all `n : ℕ`.
+* Unconditional small-minimum classification (`only_two_of_min_le_four`) for all `n : ℕ`, extended
+  to `min A ≤ 6` (`only_two_of_min_le_six`), and its uniform quantitative form
+  (`sum_lt_one_of_mem_le_six`: `∑ 1/a < 1` for `n ≥ 1001`).
 * Complete finite verification of `only_two` for all `n ≤ 200` (`only_two_of_le_200`).
 * Global classification of all LCM-free sets with `∑ 1/a ≥ 1/3 + 1/4 + 1/5 + 1/7 + 1/11 = 4699/4620`
   (`classification_ge_chen`), sharp `n > 11` Chen threshold (`chen_for_all_gt_eleven`), and exact
@@ -42,6 +44,18 @@ def IsLcmFree (n : ℕ) (A : Finset ℕ) : Prop :=
 theorem only_two_of_min_le_four (n : ℕ) (A : Finset ℕ) (hA : IsLcmFree n A)
     (hmin : ∃ a ∈ A, a ≤ 4) (hsum : 1 < ∑ a ∈ A, (1 : ℝ) / a) :
     A = {2, 3, 5} ∨ A = {3, 4, 5, 7, 11} := by
+  sorry
+
+/-- Unconditional classification for ALL `n : ℕ` whenever `A` contains an element `≤ 6`. -/
+theorem only_two_of_min_le_six (n : ℕ) (A : Finset ℕ) (hA : IsLcmFree n A)
+    (hmin : ∃ a ∈ A, a ≤ 6) (hsum : 1 < ∑ a ∈ A, (1 : ℝ) / a) :
+    A = {2, 3, 5} ∨ A = {3, 4, 5, 7, 11} := by
+  sorry
+
+/-- Uniform quantitative form: any LCM-free set containing an element `q ∈ {2, …, 6}` has
+reciprocal sum `< 1` as soon as `n ≥ 1001`. -/
+theorem sum_lt_one_of_mem_le_six (n : ℕ) (A : Finset ℕ) (hA : IsLcmFree n A) (hn : 1001 ≤ n)
+    (q : ℕ) (hq : q ∈ A) (hq2 : 2 ≤ q) (hq6 : q ≤ 6) : ∑ a ∈ A, (1 : ℝ) / a < 1 := by
   sorry
 
 /-- Exact classification of all LCM-free sets with `∑ 1/a > 1` for every `n ≤ 200`. -/

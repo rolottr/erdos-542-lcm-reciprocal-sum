@@ -5,6 +5,7 @@ public import Erdos542.SmallMin
 public import Erdos542.FiniteDuals
 public import Erdos542.ModularWeight
 public import Erdos542.Witnesses
+public import Erdos542.WindowPacking
 
 @[expose] public section
 
@@ -22,6 +23,10 @@ namespace Erdos542Proof
    (`n > 11`) plus exact upstream signature match (`n > 172,509`).
 5. `frontier_lt_10079`, `frontier_lt_10070`, `frontier_lt_10065`: New pure-kernel asymptotic
    upper bounds strictly improving both Chen (`1.0170166`) and the 2-adic LP frontier (`1.0079`).
+6. `only_two_of_min_le_six`: Unconditional classification for ALL `n : ℕ` whenever `A` contains an
+   element `≤ 6` (window packing, `Erdos542/WindowPacking.lean`); it subsumes item 1.
+7. `sum_lt_one_of_mem_le_six`: for ALL `n ≥ 1001`, `∑ a ∈ A, 1/a < 1` whenever `q ∈ A` with
+   `2 ≤ q ≤ 6` (`Erdos542/WindowPacking.lean`; compared through `Solution.lean`).
 -/
 
 /-- Unconditional classification for ALL `n : ℕ` whenever `A` contains an element `≤ 4`. -/
@@ -129,6 +134,33 @@ theorem only_two_of_le_200_thm (n : ℕ) (hn : n ≤ 200) (A : Finset ℕ) (hA :
       · exfalso
         have hlt := sum_lt_one_of_le_200_ne (by omega) hn hn5 hn11 hA h1
         linarith
+
+/-- Unconditional classification for ALL `n : ℕ` whenever `A` contains an element `≤ 6`
+(`min A = 5, 6` are eliminated by the window packing weights of `Erdos542/WindowPacking.lean`). -/
+theorem only_two_of_min_le_six_thm (n : ℕ) (A : Finset ℕ) (hA : IsLcmFree n A)
+    (hmin : ∃ a ∈ A, a ≤ 6) (hsum : 1 < ∑ a ∈ A, (1 : ℝ) / a) :
+    A = {2, 3, 5} ∨ A = {3, 4, 5, 7, 11} := by
+  have h1 : 1 ∉ A := hA.one_not_mem_of_sum_gt_one hsum
+  by_cases h2 : 2 ∈ A
+  · exact Or.inl (case_two_mem hA h2 hsum).2
+  · by_cases h3 : 3 ∈ A
+    · exact Or.inr (case_three_mem hA h3 h2 hsum).2
+    · by_cases h4 : 4 ∈ A
+      · exact absurd (case_four_mem hA h4 h3) (not_lt_of_gt hsum)
+      · rcases hmin with ⟨a, ha, ha6⟩
+        have ha_icc := hA.mem_Icc ha
+        have ha1 : a ≠ 1 := fun h ↦ h1 (h ▸ ha)
+        have ha2 : a ≠ 2 := fun h ↦ h2 (h ▸ ha)
+        have ha3 : a ≠ 3 := fun h ↦ h3 (h ▸ ha)
+        have ha4 : a ≠ 4 := fun h ↦ h4 (h ▸ ha)
+        have ha56 : a = 5 ∨ a = 6 := by
+          have ha1' : 1 ≤ a := ha_icc.1
+          omega
+        by_cases hn200 : n ≤ 200
+        · rcases only_two_of_le_200_thm n hn200 A hA hsum with ⟨_, hA5⟩ | ⟨_, hA11⟩
+          · exact Or.inl hA5
+          · exact Or.inr hA11
+        · exact absurd (sum_lt_one_of_mem_five_six hA (by omega) ha ha56) (not_lt_of_gt hsum)
 
 /-- Unconditional global classification for ALL `n : ℕ`: the ONLY LCM-free sets achieving
 reciprocal sum `≥ 1/3 + 1/4 + 1/5 + 1/7 + 1/11 = 4699/4620` are `{2, 3, 5}` (at `n = 5`) and

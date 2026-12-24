@@ -3,6 +3,8 @@
   "solution_module": "Solution",
   "theorem_names": [
     "Erdos542Proof.only_two_of_min_le_four",
+    "Erdos542Proof.only_two_of_min_le_six",
+    "Erdos542Proof.sum_lt_one_of_mem_le_six",
     "Erdos542Proof.only_two_of_le_200",
     "Erdos542Proof.classification_ge_chen",
     "Erdos542Proof.chen_for_all_gt_eleven",

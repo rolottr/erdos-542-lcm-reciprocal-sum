@@ -5,8 +5,9 @@ public import Erdos542
 /-!
 # Solution: Erdős Problem #542 (LCM-Free Sets and Reciprocal Sums)
 
-Proves all thirteen theorems stated in `Challenge.lean` by delegating to their `_thm` backing
-theorems in `Erdos542/Main.lean` and `Erdos542/Witnesses.lean`, over `Erdos542Proof.IsLcmFree`
+Proves all fifteen theorems stated in `Challenge.lean` by delegating to their `_thm` backing
+theorems in `Erdos542/Main.lean`, `Erdos542/Witnesses.lean`, and `Erdos542/WindowPacking.lean`,
+over `Erdos542Proof.IsLcmFree`
 (`Erdos542/Defs.lean`).
 
 There is no `sorry`, `admit`, or `native_decide` in this file or in any module it imports, and
@@ -26,6 +27,17 @@ theorem only_two_of_min_le_four (n : ℕ) (A : Finset ℕ) (hA : IsLcmFree n A)
     (hmin : ∃ a ∈ A, a ≤ 4) (hsum : 1 < ∑ a ∈ A, (1 : ℝ) / a) :
     A = {2, 3, 5} ∨ A = {3, 4, 5, 7, 11} :=
   only_two_of_min_le_four_thm n A hA hmin hsum
+
+/-- Proved from `only_two_of_min_le_six_thm` (`Erdos542/Main.lean`). -/
+theorem only_two_of_min_le_six (n : ℕ) (A : Finset ℕ) (hA : IsLcmFree n A)
+    (hmin : ∃ a ∈ A, a ≤ 6) (hsum : 1 < ∑ a ∈ A, (1 : ℝ) / a) :
+    A = {2, 3, 5} ∨ A = {3, 4, 5, 7, 11} :=
+  only_two_of_min_le_six_thm n A hA hmin hsum
+
+/-- Proved from `sum_lt_one_of_mem_le_six_thm` (`Erdos542/WindowPacking.lean`). -/
+theorem sum_lt_one_of_mem_le_six (n : ℕ) (A : Finset ℕ) (hA : IsLcmFree n A) (hn : 1001 ≤ n)
+    (q : ℕ) (hq : q ∈ A) (hq2 : 2 ≤ q) (hq6 : q ≤ 6) : ∑ a ∈ A, (1 : ℝ) / a < 1 :=
+  sum_lt_one_of_mem_le_six_thm n A hA hn q hq hq2 hq6
 
 /-- Proved from `only_two_of_le_200_thm` (`Erdos542/Main.lean`). -/
 theorem only_two_of_le_200 (n : ℕ) (hn : n ≤ 200) (A : Finset ℕ) (hA : IsLcmFree n A)

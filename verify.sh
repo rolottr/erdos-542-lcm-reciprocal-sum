@@ -30,21 +30,23 @@ if [ ! -d ".lake/packages/mathlib/.lake/build" ]; then
   lake exe cache get || echo "(cache fetch unavailable; building from source)"
 fi
 
-echo "== 2. Challenge.lean elaboration (must emit exactly the 13 expected sorry warnings and no others)"
+echo "== 2. Challenge.lean elaboration (must emit exactly the 15 expected sorry warnings and no others)"
 rc=0
 lake env lean Challenge.lean > "$tmp/challenge.log" 2>&1 || rc=$?
 [ "$rc" -eq 0 ] || { cat "$tmp/challenge.log"; fail "Challenge.lean did not elaborate (exit $rc)"; }
 sorry_warns="$(grep -cE 'declaration uses .sorry.' "$tmp/challenge.log" || true)"
-[ "$sorry_warns" -eq 13 ] || { cat "$tmp/challenge.log"; fail "expected 13 sorry warnings in Challenge.lean, got $sorry_warns"; }
+[ "$sorry_warns" -eq 15 ] || { cat "$tmp/challenge.log"; fail "expected 15 sorry warnings in Challenge.lean, got $sorry_warns"; }
 if diag "$tmp/challenge.log" | nodiag | grep -q .; then
   diag "$tmp/challenge.log" | nodiag
   fail "unexpected extra diagnostics in Challenge.lean"
 fi
-echo "PASS: Challenge.lean elaborated cleanly with exactly 13 deliberate sorry holes and 0 other warnings"
+echo "PASS: Challenge.lean elaborated cleanly with exactly 15 deliberate sorry holes and 0 other warnings"
 
 echo "== 3. lake build Erdos542 Solution (0 errors, 0 warnings)"
-lake build Erdos542 Solution > "$tmp/build.log" 2>&1
+rc=0
+lake build Erdos542 Solution > "$tmp/build.log" 2>&1 || rc=$?
 cat "$tmp/build.log"
+[ "$rc" -eq 0 ] || fail "lake build exited $rc"
 if diag "$tmp/build.log" | grep -q .; then
   fail "lake build produced warnings or errors"
 fi
@@ -55,6 +57,8 @@ python3 -B scripts/lean_gate.py --root . --module Erdos542 --module Solution \
   --theorem Erdos542Proof.upstream_isLcmFree \
   --theorem Erdos542Proof.upstream_uncovered \
   --theorem Erdos542Proof.only_two_of_min_le_four \
+  --theorem Erdos542Proof.only_two_of_min_le_six \
+  --theorem Erdos542Proof.sum_lt_one_of_mem_le_six \
   --theorem Erdos542Proof.only_two_of_le_200 \
   --theorem Erdos542Proof.classification_ge_chen \
   --theorem Erdos542Proof.chen_for_all_gt_eleven \
@@ -75,6 +79,8 @@ python3 -B scripts/lean_gate.py --root . --module Erdos542 --module Solution \
   --theorem Erdos542Proof.isLcmFree_one \
   --theorem Erdos542Proof.sum_one \
   --theorem Erdos542Proof.only_two_of_min_le_four_thm \
+  --theorem Erdos542Proof.only_two_of_min_le_six_thm \
+  --theorem Erdos542Proof.sum_lt_one_of_mem_le_six_thm \
   --theorem Erdos542Proof.only_two_of_le_200_thm \
   --theorem Erdos542Proof.classification_ge_chen_thm \
   --theorem Erdos542Proof.chen_for_all_gt_eleven_thm \
@@ -86,8 +92,13 @@ python3 -B scripts/lean_gate.py --root . --module Erdos542 --module Solution \
   --theorem Erdos542Proof.isLcmFree_eleven_thm \
   --theorem Erdos542Proof.sum_eleven_eq_rat_thm \
   --theorem Erdos542Proof.not_isLcmFree_six_two_three_five_thm \
-  --theorem Erdos542Proof.isLcmFree_nineteen_min_five_thm
-echo "PASS: Lean gate accepted all 35 audited declarations (2 upstream rfl bridges, 13 compared public theorems, 13 backing _thm theorems, 7 witness theorems)"
+  --theorem Erdos542Proof.isLcmFree_nineteen_min_five_thm \
+  --theorem Erdos542Proof.isLcmFree_thousand_one_six \
+  --theorem Erdos542Proof.six_mem_thousand_one_six \
+  --theorem Erdos542Proof.sum_thousand_one_six_eq_rat \
+  --theorem Erdos542Proof.sum_thousand_one_six_lt_one \
+  --theorem Erdos542Proof.isLcmFree_twenty_three_min_seven
+echo "PASS: Lean gate accepted all 44 audited declarations (2 upstream rfl bridges, 15 compared public theorems, 15 backing _thm theorems, 12 witness theorems)"
 
 echo "== 5. Exact-arithmetic independent verifier (tools/verify_542.py) and planted self-tests"
 python3 -B tools/verify_542.py --data-dir data
@@ -97,6 +108,15 @@ python3 -B tools/verify_542.py --data-dir data --self-test > "$tmp/v542_selftest
 [ "$rc" -eq 10 ] || { cat "$tmp/v542_selftest.txt"; fail "verify_542.py --self-test exited $rc (expected 10)"; }
 [ "$(grep -c '^VIOLATION:' "$tmp/v542_selftest.txt")" -eq 9 ] || fail "verify_542.py --self-test did not report 9 planted violations"
 echo "PASS: verify_542.py passed baseline and caught 9/9 planted violations"
+
+echo "== 5b. Exact-arithmetic verifier for the window packing certificate (tools/verify_window_packing.py) and planted self-tests"
+python3 -B tools/verify_window_packing.py --constants "$tmp/constants_window.json"
+python3 -B tools/verify_window_packing.py --self-test-control
+rc=0
+python3 -B tools/verify_window_packing.py --self-test > "$tmp/vwp_selftest.txt" 2>&1 || rc=$?
+[ "$rc" -eq 10 ] || { cat "$tmp/vwp_selftest.txt"; fail "verify_window_packing.py --self-test exited $rc (expected 10)"; }
+[ "$(grep -c '^VIOLATION:' "$tmp/vwp_selftest.txt")" -eq 10 ] || fail "verify_window_packing.py --self-test did not report 10 planted violations"
+echo "PASS: verify_window_packing.py passed and caught 10/10 planted violations"
 
 echo "== 6. SHA256SUMS completeness and digest verification"
 python3 -I -B - <<'PY'

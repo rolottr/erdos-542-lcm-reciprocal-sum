@@ -57,6 +57,7 @@ def check_all(overrides: dict[str, str] | None = None) -> list[str]:
     sol_text = read("Solution.lean")
     main_text = read("Erdos542/Main.lean")
     wit_text = read("Erdos542/Witnesses.lean")
+    win_text = read("Erdos542/WindowPacking.lean")
     comp = json.loads(read("comparator.json"))
 
     # 2. Verbatim definition identity across upstream, Defs.lean, Upstream.lean, Challenge.lean
@@ -91,10 +92,10 @@ def check_all(overrides: dict[str, str] | None = None) -> list[str]:
             errors.append(str(e))
 
     # 4. Every theorem in comparator.json matches verbatim across Challenge.lean, Solution.lean, and *_thm backing
-    backing_sources = main_text + "\n\n" + wit_text
+    backing_sources = main_text + "\n\n" + wit_text + "\n\n" + win_text
     names = comp.get("theorem_names", [])
-    if len(names) != 13:
-        errors.append(f"Expected 13 compared theorems in comparator.json, got {len(names)}")
+    if len(names) != 15:
+        errors.append(f"Expected 15 compared theorems in comparator.json, got {len(names)}")
     for full_name in names:
         if not full_name.startswith("Erdos542Proof."):
             errors.append(f"Unexpected namespace in comparator.json: {full_name}")
@@ -111,15 +112,15 @@ def check_all(overrides: dict[str, str] | None = None) -> list[str]:
         except ValueError as e:
             errors.append(str(e))
 
-    # 5. Challenge.lean imports Mathlib only (high trust) and has exactly 13 `sorry`
+    # 5. Challenge.lean imports Mathlib only (high trust) and has exactly 15 `sorry`
     chal_imports = [ln.strip() for ln in chal_text.splitlines() if "import " in ln and not ln.strip().startswith("--")]
     if chal_imports != ["public import Mathlib"]:
         errors.append(f"Challenge.lean unexpected imports: {chal_imports}")
     chal_code = re.sub(r"/-.*?-/", "", chal_text, flags=re.S)
     chal_code = re.sub(r"--[^\n]*", "", chal_code)
     sorry_count = len(re.findall(r"\bsorry\b", chal_code))
-    if sorry_count != 13:
-        errors.append(f"Expected exactly 13 sorry tokens in Challenge.lean code, found {sorry_count}")
+    if sorry_count != 15:
+        errors.append(f"Expected exactly 15 sorry tokens in Challenge.lean code, found {sorry_count}")
 
     return errors
 
@@ -160,7 +161,7 @@ def main() -> int:
         for e in errs:
             print("ERROR:", e)
         return 1
-    print("PASS: upstream SHA-256, 2 definitions, 2 upstream statements, and all 13 Challenge/Solution/_thm signatures match verbatim")
+    print("PASS: upstream SHA-256, 2 definitions, 2 upstream statements, and all 15 Challenge/Solution/_thm signatures match verbatim")
     return 0
 
 
